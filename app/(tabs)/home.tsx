@@ -2,7 +2,7 @@ import { Text } from "react-native";
 import { useAuth } from "../../Hooks/useAuth";
 import { useRouter } from "expo-router";
 
-// Themed Component
+/* Themed Component */
 import ThemedButton from "../../Components/ThemedButton";
 import ThemedText from "../../Components/ThemedText";
 import ThemedView from "../../Components/ThemedView";

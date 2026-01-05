@@ -1,7 +1,6 @@
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import {
   Pressable,
-  Text,
   useColorScheme,
   View,
   useWindowDimensions,
@@ -34,7 +33,6 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({
         const { options } = descriptors[route.key];
 
         const handlePress = () => {
-          console.log({ state: state.index, index: index });
           navigation.navigate(route.name);
         };
         return (

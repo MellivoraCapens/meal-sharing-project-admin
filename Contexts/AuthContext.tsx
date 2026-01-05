@@ -1,23 +1,25 @@
-import React, { createContext, use, useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-interface User {
+interface IUser {
   _id: string;
   fullname: string;
   nickname: string;
-  isChef: boolean;
+  isCook: boolean;
+  profilePicture?: string;
   email: string;
-  role: "user" | "admin";
+  isAdmin: number;
   createdAt: Date;
   slug: string;
 }
 
 interface AuthContextType {
-  user: User | null;
+  user: IUser | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   error: string | null;
   loading: boolean;
+  tokenExist: boolean;
   isProcessing: boolean;
 }
 
@@ -27,6 +29,7 @@ export const AuthContext = createContext<AuthContextType>({
   logout: () => {},
   error: null,
   loading: false,
+  tokenExist: false,
   isProcessing: true,
 });
 
@@ -41,7 +44,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(true);
 
-  const URL = "http://" + "192.168.1.111" + ":2025/api/v1";
+  const URL = "http://" + "192.168.1.106" + ":2025/api/v1";
 
   const login = async (email: string, password: string) => {
     const body = {
@@ -71,6 +74,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       await AsyncStorage.setItem("token", `Bearer ${data.token}`);
       setTokenExist(true);
     } catch (error: any) {
+      setTokenExist(false);
       setLoading(false);
       setError(error.message);
     }
@@ -97,7 +101,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       if (!data.success) {
         throw new Error(data.error);
       }
-
+      console.log(data.data);
       setUser(data.data);
       setLoading(false);
     } catch (error: any) {
@@ -120,7 +124,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, [tokenExist]);
   return (
     <AuthContext.Provider
-      value={{ user, login, logout, error, loading, isProcessing }}
+      value={{ user, login, tokenExist, logout, error, loading, isProcessing }}
     >
       {children}
     </AuthContext.Provider>

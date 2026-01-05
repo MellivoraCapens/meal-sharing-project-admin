@@ -1,7 +1,6 @@
 import { useAuth } from "../../Hooks/useAuth";
 import { useRouter } from "expo-router";
 import React, { useEffect } from "react";
-import { ActivityIndicator } from "react-native";
 import ThemedLoader from "../ThemedLoader";
 
 interface UserOnlyProps {
@@ -13,11 +12,15 @@ const UserOnly: React.FC<UserOnlyProps> = ({ children }) => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!user && !isProcessing) router.replace("/login");
+    if (!user && !isProcessing) router.replace("/");
   }, [user, isProcessing]);
 
   if (isProcessing || !user) {
     return <ThemedLoader />;
+  }
+
+  if (user.isAdmin < 1) {
+    router.replace("/");
   }
 
   return children;

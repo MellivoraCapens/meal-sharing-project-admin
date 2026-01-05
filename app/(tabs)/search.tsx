@@ -28,7 +28,12 @@ const Search = () => {
           className="flex-1 mr-1"
         ></ThemedTextInput>
         <ThemedButton className=" w-[15%] items-center justify-center">
-          <Ionicons name="search" size={17} />
+          <Ionicons
+            name="search"
+            size={17}
+            className="text-white"
+            color="#ffffff"
+          />
         </ThemedButton>
       </View>
 

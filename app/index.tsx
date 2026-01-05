@@ -6,6 +6,7 @@ import ThemedView from "../Components/ThemedView";
 import ThemedButton from "../Components/ThemedButton";
 import Spacer from "../Components/Spacer";
 import { Text, View } from "react-native";
+import ThemedText from "../Components/ThemedText";
 
 const Index = () => {
   const router = useRouter();
@@ -30,7 +31,7 @@ const Index = () => {
         className="px-[74.86px] rounded-b-2xl mt-1"
         onPress={() => router.replace("/login")}
       >
-        Login
+        <ThemedText className="text-white">Login</ThemedText>
       </ThemedButton>
       <View className="flex-1 items-center justify-end">
         <Text className=" text-sm font-thin text-rose-600">M&M Co. Ltd.</Text>

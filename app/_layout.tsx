@@ -1,11 +1,5 @@
 import { Stack } from "expo-router";
-import {
-  Platform,
-  StatusBar,
-  useColorScheme,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Platform, StatusBar, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider } from "../Contexts/AuthContext";
 
@@ -35,12 +29,14 @@ export default function RootLayout() {
             headerTitleAlign: "center",
             headerShadowVisible: false,
             headerTintColor: tintColor,
+            animation: "fade",
           }}
         >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
 
           <Stack.Screen name="index" options={{ title: "Admin Panel" }} />
+          <Stack.Screen name="services" options={{ headerShown: false }} />
         </Stack>
       </SafeAreaProvider>
     </AuthProvider>

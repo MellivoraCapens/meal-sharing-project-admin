@@ -90,7 +90,7 @@ const Login = () => {
           className="px-10"
           onPress={() => handleSubmit(email, password)}
         >
-          Submit
+          <ThemedText className=" text-white">Submit</ThemedText>
         </ThemedButton>
         {loading && <ActivityIndicator color={"#e11d48"} />}
       </View>
