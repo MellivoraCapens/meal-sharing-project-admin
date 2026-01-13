@@ -1,17 +1,6 @@
 import React, { createContext, useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-interface IUser {
-  _id: string;
-  fullname: string;
-  nickname: string;
-  isCook: boolean;
-  profilePicture?: string;
-  email: string;
-  isAdmin: number;
-  createdAt: Date;
-  slug: string;
-}
+import { flashError, flashSuccess } from "../utils/flashMessage";
 
 interface AuthContextType {
   user: IUser | null;
@@ -44,7 +33,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(true);
 
-  const URL = "http://" + "192.168.1.106" + ":2025/api/v1";
+  const URL = process.env.EXPO_PUBLIC_API_URL;
 
   const login = async (email: string, password: string) => {
     const body = {
@@ -96,12 +85,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       });
 
       const text = await response.text();
-
       const data = await JSON.parse(text);
+
       if (!data.success) {
+        flashError(data.error);
         throw new Error(data.error);
       }
-      console.log(data.data);
       setUser(data.data);
       setLoading(false);
     } catch (error: any) {
@@ -117,6 +106,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     await AsyncStorage.removeItem("token");
     setTokenExist(false);
     setUser(null);
+
+    flashSuccess("Logged Out Succesfully!");
   };
 
   useEffect(() => {

@@ -15,75 +15,73 @@ export default function TabLayout() {
 
   return (
     <UserOnly>
-      <TagProvider>
-        <SafeAreaProvider>
-          <Tab.Navigator
-            screenOptions={{ animation: "fade" }}
-            tabBar={(props) => <CustomTabBar {...props} />}
-          >
-            <Tab.Screen
-              name="home"
-              component={Home}
-              options={{
-                headerShown: false,
-                title: "Home",
-                tabBarIcon: ({ focused }) => (
-                  <Ionicons
-                    color={focused ? "#fff" : "#737373"}
-                    size={24}
-                    name={focused ? "home" : "home-outline"}
-                  />
-                ),
-              }}
-            />
-            <Tab.Screen
-              name="search"
-              component={Search}
-              options={{
-                headerShown: false,
-                title: "Search",
-                tabBarIcon: ({ focused }) => (
-                  <Ionicons
-                    color={focused ? "#fff" : "#737373"}
-                    size={24}
-                    name={focused ? "search" : "search-outline"}
-                  />
-                ),
-              }}
-            />
-            <Tab.Screen
-              name="test"
-              component={Test}
-              options={{
-                headerShown: false,
-                title: "Test",
-                tabBarIcon: ({ focused }) => (
-                  <Ionicons
-                    color={focused ? "#fff" : "#737373"}
-                    size={24}
-                    name={focused ? "grid" : "grid-outline"}
-                  />
-                ),
-              }}
-            />
-            <Tab.Screen
-              name="profile"
-              component={Profile}
-              options={{
-                headerShown: false,
-                title: "Profile",
-                tabBarIcon: ({ focused }) => (
-                  <Ionicons
-                    color={focused ? "#fff" : "#737373"}
-                    size={24}
-                    name={focused ? "person" : "person-outline"}
-                  />
-                ),
-              }}
-            />
-          </Tab.Navigator>
-        </SafeAreaProvider>
-      </TagProvider>
+      <SafeAreaProvider>
+        <Tab.Navigator
+          screenOptions={{ animation: "fade" }}
+          tabBar={(props) => <CustomTabBar {...props} />}
+        >
+          <Tab.Screen
+            name="home"
+            component={Home}
+            options={{
+              headerShown: false,
+              title: "Home",
+              tabBarIcon: ({ focused }) => (
+                <Ionicons
+                  color={focused ? "#fff" : "#737373"}
+                  size={24}
+                  name={focused ? "home" : "home-outline"}
+                />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="search"
+            component={Search}
+            options={{
+              headerShown: false,
+              title: "Search",
+              tabBarIcon: ({ focused }) => (
+                <Ionicons
+                  color={focused ? "#fff" : "#737373"}
+                  size={24}
+                  name={focused ? "search" : "search-outline"}
+                />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="test"
+            component={Test}
+            options={{
+              headerShown: false,
+              title: "Test",
+              tabBarIcon: ({ focused }) => (
+                <Ionicons
+                  color={focused ? "#fff" : "#737373"}
+                  size={24}
+                  name={focused ? "grid" : "grid-outline"}
+                />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="profile"
+            component={Profile}
+            options={{
+              headerShown: false,
+              title: "Profile",
+              tabBarIcon: ({ focused }) => (
+                <Ionicons
+                  color={focused ? "#fff" : "#737373"}
+                  size={24}
+                  name={focused ? "person" : "person-outline"}
+                />
+              ),
+            }}
+          />
+        </Tab.Navigator>
+      </SafeAreaProvider>
     </UserOnly>
   );
 }

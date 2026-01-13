@@ -1,8 +1,9 @@
 import React from "react";
-import { Keyboard, Modal, Platform, Pressable, View } from "react-native";
+import { Keyboard, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+// Components
 import ThemedText from "./ThemedText";
 import ThemedButton from "./ThemedButton";
-import { Ionicons } from "@expo/vector-icons";
 
 interface ThemedModalProps {
   children?: React.ReactNode;
@@ -18,12 +19,12 @@ const ThemedModal: React.FC<ThemedModalProps> = ({
   onPress,
 }) => {
   return (
-    <Modal transparent={true} animationType="fade">
+    <View style={StyleSheet.absoluteFill} className=" absolute inset-0 z-50">
       <Pressable
         className=" cursor-default absolute inset-0 bg-black/50"
         onPress={onPress}
       ></Pressable>
-      <View className=" cursor-default absolute inset-0 justify-center items-center">
+      <View className=" cursor-default absolute inset-0 mt-24 items-center">
         <Pressable
           onPress={Platform.OS === "web" ? undefined : Keyboard.dismiss}
           className={
@@ -40,7 +41,7 @@ const ThemedModal: React.FC<ThemedModalProps> = ({
           {children}
         </Pressable>
       </View>
-    </Modal>
+    </View>
   );
 };
 

@@ -24,18 +24,16 @@ const ThemedView: React.FC<ThemedViewProps> = ({
 
   if (!safeArea) {
     return (
-      <Pressable
-        onPress={Platform.OS === "web" ? undefined : Keyboard.dismiss}
-        className="flex-1 cursor-default bg-neutral-100 dark:bg-neutral-900"
-      >
-        <View
+      <View className="flex-1 bg-neutral-100 dark:bg-neutral-900 ">
+        <Pressable
+          onPress={Platform.OS === "web" ? undefined : Keyboard.dismiss}
           className={
-            "  " + (className || "") + (webWide && " w-3/4 self-center")
+            " flex-1 cursor-default " + (webWide && " w-3/4 self-center ")
           }
         >
-          {children}
-        </View>
-      </Pressable>
+          <View className={" " + (className || "")}>{children}</View>
+        </Pressable>
+      </View>
     );
   }
 
@@ -44,9 +42,7 @@ const ThemedView: React.FC<ThemedViewProps> = ({
       <Pressable
         onPress={Platform.OS === "web" ? undefined : Keyboard.dismiss}
         className={
-          "flex-1 cursor-default " +
-          (webWide && " w-3/4 self-center") +
-          (Platform.OS === "web" ? " mt-4 " : "")
+          "flex-1 cursor-default " + (webWide && " w-3/4 self-center ")
         }
       >
         <View className={"" + (className || "")}>{children}</View>

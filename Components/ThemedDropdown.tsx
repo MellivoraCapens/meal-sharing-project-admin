@@ -1,5 +1,5 @@
-import React from "react";
-import { Pressable, View } from "react-native";
+import React, { useEffect } from "react";
+import { Keyboard, Platform, Pressable, View } from "react-native";
 import ThemedText from "./ThemedText";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -8,22 +8,33 @@ interface ThemedDropdownProps {
   className?: string;
   list: string[];
   onChange: (value: string) => void;
+  value?: string;
 }
 const ThemedDropdown: React.FC<ThemedDropdownProps> = ({
   children,
   className,
   list,
+  value,
   onChange,
   ...props
 }) => {
   const [selected, setSelected] = React.useState<string | null>(null);
   const [focus, setFocus] = React.useState(false);
 
+  useEffect(() => {
+    if (value) {
+      setSelected(value);
+    }
+  }, [value]);
+
   return (
     <View className={"z-10 " + (className || "")}>
       <Pressable
         className="bg-neutral-300 justify-between z-[1] items-center flex-row rounded dark:bg-neutral-600 h-9"
-        onPress={() => setFocus(!focus)}
+        onPress={() => {
+          setFocus(!focus);
+          Platform.OS === "web" ? undefined : Keyboard.dismiss();
+        }}
         {...props}
       >
         <ThemedText className="ml-2 text-neutral-500 dark:text-neutral-200">
